@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARR DRIVE - A Travel Playlist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <p class="eyebrow">A ROAD TRIP, SCORED BY</p>
+    <h1>ARR DRIVE</h1>
+    <p class="tagline">Songs for wide windows and long highways.</p>
+  </header>
+
+  <main class="player">
+    <p id="playerStatus" class="player-status" hidden>
+      YouTube playback needs the local server. Open start-arr-drive.bat instead of this file directly.
+    </p>
+
+    <div class="video-shell">
+      <div id="youtubePlayer"></div>
+    </div>
+
+    <h2 id="trackTitle">Loading…</h2>
+    <p id="trackArtist">A.R. Rahman</p>
+
+    <!-- this becomes the "highway" progress bar in step 4 -->
+    <div class="route">
+      <input id="seek" type="range" min="0" max="100" value="0" />
+    </div>
+    <div class="time-row">
+      <span id="currentTime">0:00</span>
+      <span id="duration">0:00</span>
+    </div>
+
+    <div class="controls">
+      <button id="prevBtn" type="button" aria-label="Previous track">⏮</button>
+      <button id="playBtn" type="button" aria-label="Play or pause">▶</button>
+      <button id="nextBtn" type="button" aria-label="Next track">⏭</button>
+    </div>
+
+    <ol id="playlist"></ol>
+
+    <section class="suggestions" aria-labelledby="suggestionsTitle">
+      <p class="suggestions-label">FULL TRACKS ON SPOTIFY</p>
+      <h2 id="suggestionsTitle">More for the drive</h2>
+      <p class="suggestions-copy">
+        Choose from A.R. Rahman's current popular songs and recommendations.
+        Sign in to Spotify for full playback.
+      </p>
+      <iframe
+        title="A.R. Rahman songs on Spotify"
+        src="https://open.spotify.com/embed/artist/1mYsTxnqsietFxj1OgoGbG?utm_source=generator&theme=0"
+        width="100%"
+        height="352"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy">
+      </iframe>
+    </section>
+  </main>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="script.js"></script>
+</body>
+</html>
